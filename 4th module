@@ -1,0 +1,37 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.PerformanceData;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.IO;
+using System.Data.SqlTypes;
+
+namespace ConsoleApp8
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            string Yosu = @"C:\Users\25-0009C\Downloads\grid_data.txt";
+            string[] yosu2 = File.ReadAllLines(Yosu);
+            int[,] act = new int[yosu2.Length, yosu2[0].Split(',').Length];
+            int total = 0;
+            for (int i = 0; i < yosu2.Length; i++)
+            {
+                total = 0;
+                string[] parts = yosu2[i].Split(',');
+                for (int j = 0; j < parts.Length; j++)
+                {
+                   act[i, j] = int.Parse(parts[j]);
+                   total += act[i, j];
+                }
+                Console.WriteLine(total / parts.Length);
+                Console.WriteLine();
+            }
+            Console.WriteLine();
+            
+        }
+      
+    }
+}
